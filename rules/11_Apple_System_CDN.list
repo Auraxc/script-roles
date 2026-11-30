@@ -60,15 +60,18 @@ DOMAIN,axm-app.apple.com
 
 # 跨业务共享静态资源 CDN 与解析域（Music 封面 / App Store 资源 / 国内 CDN CNAME）
 DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,mzstatic.com.download.ks-cdn.com
 DOMAIN-SUFFIX,cdn-apple.com
 DOMAIN-SUFFIX,aaplimg.com
 DOMAIN-SUFFIX,apple-cdn.com
 DOMAIN-SUFFIX,apple-dns.net
 DOMAIN-SUFFIX,apple.com.akadns.net
 DOMAIN-SUFFIX,lb-apple.com.akadns.net
-DOMAIN,ocsp.apple.com.download.ks-cdn.com
-DOMAIN,mesu.apple.com.w.cdngslb.com
-DOMAIN,xp.apple.com.w.cdngslb.com
+DOMAIN-SUFFIX,apple.com.download.ks-cdn.com
+DOMAIN-SUFFIX,apple.com.w.cdngslb.com
+DOMAIN-SUFFIX,apple.com.w.alikunlun.com
+DOMAIN-SUFFIX,apple.qtlcdn.com
+DOMAIN,k128-swcdn.gslb.ksyuncdn.com
 DOMAIN,g-page-h1.gslb.ksyuncdn.com
 DOMAIN,g-page-h2.gslb.ksyuncdn.com
 DOMAIN,g-page-quic.gslb.ksyuncdn.com

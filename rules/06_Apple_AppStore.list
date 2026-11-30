@@ -20,8 +20,10 @@ DOMAIN-SUFFIX,itunes-apple.com.akadns.net
 DOMAIN-SUFFIX,edge-itunes-apple.com.akadns.net
 DOMAIN-SUFFIX,appattest.apple.com
 
-# App Store / iTunes 中国大陆 CDN 跳转域（金山云 / 网宿）
-DOMAIN,bag.itunes.apple.com.download.ks-cdn.com
+# App Store / iTunes 中国大陆 CDN 跳转域（阿里云 / 金山云 / 网宿）
+DOMAIN-SUFFIX,itunes.apple.com.w.cdngslb.com
+DOMAIN-SUFFIX,itunes.apple.com.w.alikunlun.com
+DOMAIN-SUFFIX,itunes.apple.com.download.ks-cdn.com
 DOMAIN,k128-inapp.gslb.ksyuncdn.com
 DOMAIN,appledownload.qtlcdn.com
 

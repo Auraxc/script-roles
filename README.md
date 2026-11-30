@@ -33,6 +33,14 @@
 > - `03_Apple_News` 与 `05_Apple_AI_Relay` 保持严格解耦、无重叠域名。
 > - `12_Apple_Common` 必须放在所有 Apple 规则最后，且整个 Apple 分组应放在 `GEOIP,CN` 与 `FINAL` 之前。
 
+> **⚠️ 重要避坑：检查 Loon `[General]` 的 `real-ip` 配置**
+> 很多现成配置会默认写 `real-ip = *.apple.com,*.icloud.com,...`。如果保留通配符 `*.apple.com`，Loon 会对所有 Apple 域名禁用 Fake-IP 并用国内 DNS 解析出国内 CDN IP（阿里云/金山云/网宿），导致 macOS/iOS 的 HTTP/3（QUIC/UDP 443）和 CNAME 跳转直接落入 `GEOIP,CN -> DIRECT` 被公司网络拦截。
+>
+> **建议改为只保留极少数系统域名**：
+> ```ini
+> real-ip = captive.apple.com,time.apple.com,time-ios.apple.com,time-macos.apple.com,time.asia.apple.com,*.push.apple.com,*.icloud.com.cn,msftconnecttest.com,msftncsi.com
+> ```
+
 ---
 
 ## 使用方式
