@@ -48,10 +48,12 @@ python3 scripts/export_local_rules.py --output dist/loon-local-rules.conf
 1. 先将 `examples/loon-apple-example.conf` 中的 `[Proxy Group]` 片段复制到你的 Loon 配置中，并把 `"Company-WiFi"` 替换为公司真实 Wi-Fi 名称；
 2. 再将生成的 `dist/loon-local-rules.conf` 内容粘贴到 Loon 配置的 `[Rule]` 顶部即可立即生效。
 
-### 方式 B：后续上传 GitHub 远程订阅
+### 方式 B：通过 GitHub 远程订阅
 
-1. 如果后续将 `script-roles` 改为 **Public**，直接把 `examples/loon-apple-example.conf` 里的 `[Remote Rule]` 粘贴到 Loon 配置，并将 `<GITHUB_USER>` 替换为你的 GitHub 用户名。
-2. 如果仓库继续保持 **Private**，可通过自建反代（如 Cloudflare Worker 注入只读 Fine-Grained PAT）转发 `raw.githubusercontent.com` 供 Loon 订阅，切勿在明文配置文件或公开位置直接暴露 Token。
+1. 如果将 `script-roles` 改为 **Public**，直接把 `examples/loon-apple-example.conf` 里的 `[Remote Rule]` 粘贴到 Loon 配置即可。
+2. 如果仓库保持 **Private**，由于 `raw.githubusercontent.com` 不允许无鉴权拉取私有仓库，可选以下任一方式：
+   - **快速临时验证**：在 GitHub 网页打开对应 `.list` 文件并点击 **Raw** 按钮，复制地址栏带临时 `?token=...` 的链接（有效期较短，仅适合快速测试）；
+   - **长期私有订阅**：在 Loon 中配置私有仓库鉴权插件（对 `raw.githubusercontent.com/Auraxc/script-roles` 注入 `Authorization: token <PAT>` 请求头），或使用 Cloudflare Worker 反代转发。切勿将真实 Token 提交到任何仓库。
 
 ---
 
@@ -63,11 +65,8 @@ python3 scripts/export_local_rules.py --output dist/loon-local-rules.conf
 python3 scripts/validate.py
 ```
 
-### 后续推送到私有 GitHub 仓库参考命令
-
-当你准备好在 GitHub 创建私有仓库 `script-roles` 后，在仓库根目录执行：
+### 推送命令参考
 
 ```bash
-git remote add origin git@github.com:<YOUR_GITHUB_USER>/script-roles.git
-git push -u origin main
+git push origin main
 ```
