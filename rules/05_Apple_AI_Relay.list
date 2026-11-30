@@ -25,6 +25,7 @@ DOMAIN-SUFFIX,apple-relay.apple.com
 DOMAIN-SUFFIX,apple-relay.cloudflare.com
 DOMAIN-SUFFIX,apple-relay.fastly-edge.com
 DOMAIN-SUFFIX,cp4.cloudflare.com
+DOMAIN,ohttp-relay1.fastly-edge.com
 
 # iCloud 专用代理（Private Relay / Oblivious HTTP Mask）
 DOMAIN,mask.icloud.com

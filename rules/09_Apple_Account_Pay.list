@@ -12,7 +12,10 @@
 DOMAIN-SUFFIX,appleid.apple.com
 DOMAIN-SUFFIX,appleid.com
 DOMAIN-SUFFIX,idmsa.apple.com
+DOMAIN-SUFFIX,idms-apple.com.akadns.net
 DOMAIN-SUFFIX,gsa.apple.com
+DOMAIN,gsa-gpk.apple.com
+DOMAIN,gsas.apple.com
 DOMAIN-SUFFIX,auth.apple.com
 DOMAIN-SUFFIX,account.apple.com
 DOMAIN-SUFFIX,appleaccount.apple.com
@@ -29,3 +32,4 @@ DOMAIN-SUFFIX,ids.apple.com
 DOMAIN-SUFFIX,apple-pay.apple.com
 DOMAIN-SUFFIX,wallet.apple.com
 DOMAIN,smp-device-content.apple.com
+DOMAIN,pr-pod4-smp-device.apple.com

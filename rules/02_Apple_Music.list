@@ -22,7 +22,7 @@ DOMAIN-SUFFIX,blobstore.apple.com
 # Shazam（Apple 旗下听歌识曲，与 Apple Music 深度联动）
 DOMAIN-SUFFIX,shazam.com
 
-# 从 itunes.apple.com 精准剥离的 Apple Music 音频流 / MV / 鉴权 / 电台端点
+# 从 itunes.apple.com 精准剥离的 Apple Music 音频流 / MV / 鉴权 / 电台 / 资料库状态端点
 DOMAIN,aod.itunes.apple.com
 DOMAIN,aod-ssl.itunes.apple.com
 DOMAIN,aod-ssl.itunes-apple.com.akadns.net
@@ -33,15 +33,30 @@ DOMAIN,streamingaudio.itunes.apple.com
 DOMAIN,mvod.itunes.apple.com
 DOMAIN,mvod-ssl.itunes.apple.com
 DOMAIN,play.itunes.apple.com
+DOMAIN,musicstatus.itunes.apple.com
+DOMAIN,fpinit.itunes.apple.com
+DOMAIN,client-api.itunes.apple.com
+DOMAIN,sync.itunes.apple.com
+DOMAIN,auth.itunes.apple.com
+DOMAIN,se2.itunes.apple.com
+DOMAIN,se-edge.itunes.apple.com
+DOMAIN,upp.itunes.apple.com
+DOMAIN,sf-api-token-service.itunes.apple.com
 DOMAIN,radio.itunes.apple.com
 DOMAIN,radio-activity.itunes.apple.com
 DOMAIN,radio-services.itunes.apple.com
 DOMAIN,itsliveradio.apple.com
-DOMAIN,se-edge.itunes.apple.com
-DOMAIN,upp.itunes.apple.com
-DOMAIN,sf-api-token-service.itunes.apple.com
 DOMAIN,ld-4.itunes.apple.com
 DOMAIN,ld-5.itunes.apple.com
 DOMAIN,ld-6.itunes.apple.com
 DOMAIN,c.itunes.apple.com
 DOMAIN,sp.itunes.apple.com
+DOMAIN,pancake.apple.com
+
+# Apple Music 亚太/中国大陆 CDN 与 CNAME 跳转端点（防落入 GEOIP,CN 直连被公司拦截）
+DOMAIN,musicstatus-apac-cn.edge-itunes-apple.com.akadns.net
+DOMAIN,fpinit-apac-cn.edge-itunes-apple.com.akadns.net
+DOMAIN,upp-cdn-cn.itunes-apple.com.akadns.net
+DOMAIN,client-api.itunes.apple.com.download.ks-cdn.com
+DOMAIN,k128-mzstatic.gslb.ksyuncdn.com
+DOMAIN,k128.gslb.ksyuncdn.com
