@@ -1,0 +1,24 @@
+# ==============================================================================
+# 12_Apple_Common.list - Apple 全局兜底规则
+# ==============================================================================
+# 适用场景：承接未被 01~11 精细模块命中的所有其余 Apple 域名及 17.0.0.0/8 纯 IP 流量
+# 匹配优先级：12（必须放在所有 Apple 分流规则的最后，且位于 GEOIP,CN / FINAL 之前）
+# 出口建议：平时直连；公司网全面屏蔽 Apple 时可挂接「公司网自动」SSID 策略组。
+# 参考来源：Apple Support 101555 (HT210060)
+# ==============================================================================
+
+# Apple 主域名与兜底 TLD
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,apple.com.cn
+DOMAIN-SUFFIX,apple.cn
+DOMAIN-SUFFIX,apple.co
+DOMAIN-SUFFIX,apple
+DOMAIN-SUFFIX,beatsbydre.com
+DOMAIN-SUFFIX,apple.com.edgekey.net
+DOMAIN-SUFFIX,apple.com.edgesuite.net
+
+# Apple 官方全量 IPv4 / IPv6 网段（必须带 no-resolve，防止触发本地 DNS 解析）
+IP-CIDR,17.0.0.0/8,no-resolve
+IP-CIDR6,2620:149::/32,no-resolve
+IP-CIDR6,2403:300::/32,no-resolve
+IP-CIDR6,2a01:b740::/32,no-resolve

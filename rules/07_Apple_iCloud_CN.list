@@ -1,0 +1,16 @@
+# ==============================================================================
+# 07_Apple_iCloud_CN.list - iCloud 中国大陆（云上贵州 / GCBD）
+# ==============================================================================
+# 适用场景：中国大陆区 Apple ID 托管于云上贵州的 iCloud 同步、CloudKit 与资源存储
+# 匹配优先级：07（位于 08_Apple_iCloud.list 之前）
+# 出口建议：强烈建议默认 DIRECT（直连），避免云上贵州服务绕道海外代理触发 403、同步卡死或账号风控。
+# 参考来源：Apple Support 101555 (HT210060) / SukkaW apple_cn
+# ==============================================================================
+
+# 云上贵州核心域名与区域存储域
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,apple-cloudkit.cn
+DOMAIN-SUFFIX,icloud-content.com.cn
+DOMAIN-SUFFIX,cdn-apple.com.cn
+DOMAIN-SUFFIX,apple-livephotoskit.cn
+DOMAIN-SUFFIX,apzones.com

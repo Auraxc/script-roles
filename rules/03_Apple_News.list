@@ -1,0 +1,27 @@
+# ==============================================================================
+# 03_Apple_News.list - Apple News / News+
+# ==============================================================================
+# 适用场景：Apple News / News+ 文章拉取、短链跳转、新闻资源与频道分发
+# 匹配优先级：03（与 05_Apple_AI_Relay.list 严格分离，无重叠域名）
+# 出口建议：强锁区服务（仅美/英/加/澳可用），建议直接绑定支持地区的代理节点组。
+# 关联说明：
+#   为保持 News 与 AI/iCloud 严格解耦，本文件只收录 Apple News 专属域名；
+#   部分地区可用性校验可能涉及 gspe1-ssl.ls.apple.com（位于 05_Apple_AI_Relay.list）
+#   与 gateway.icloud.com（位于 08_Apple_iCloud.list），如需严格解锁 News 可确保二者同区或走代理。
+# ==============================================================================
+
+# Apple News 短链与主域
+DOMAIN-SUFFIX,apple.news
+
+# Apple News 后端 API、边缘分发、资源与事件
+DOMAIN,news-edge.apple.com
+DOMAIN,news-events.apple.com
+DOMAIN,news-client.apple.com
+DOMAIN,news-client-search.apple.com
+DOMAIN,news-assets.apple.com
+DOMAIN,news-sports-events.apple.com
+
+# Apple News 关联统计与广告组件
+DOMAIN,apple.comscoreresearch.com
+DOMAIN,news.iadsdk.apple.com
+DOMAIN,cf.iadsdk.apple.com

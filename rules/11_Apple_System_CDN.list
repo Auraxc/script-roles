@@ -1,0 +1,65 @@
+# ==============================================================================
+# 11_Apple_System_CDN.list - 系统更新 / 激活 / 证书公证 / MDM / 共享静态 CDN
+# ==============================================================================
+# 适用场景：iOS/macOS OTA 更新、设备激活、网络连通检测、OCSP 证书校验、企业应用签名校验、
+#          以及 Apple Music 封面 / App Store 图标 / 资源共用的静态 CDN（mzstatic / cdn-apple）
+# 匹配优先级：11（位于所有精细子服务之后、12_Apple_Common.list 之前）
+# 出口建议：
+#   - 家庭/蜂窝网络建议直连（系统更新流量大且国内 CDN 极快）；
+#   - 公司网络下如果封禁 mzstatic.com 导致 Apple Music 封面裂图或证书校验失败，
+#     可将该模块同样接入「公司网自动」SSID 策略组。
+# 参考来源：Apple Support 101555 (HT210060)
+# ==============================================================================
+
+# 系统与软件更新（OTA / macOS / XProtect / 恢复镜像）
+DOMAIN-SUFFIX,mesu.apple.com
+DOMAIN-SUFFIX,gdmf.apple.com
+DOMAIN-SUFFIX,swcdn.apple.com
+DOMAIN-SUFFIX,swdist.apple.com
+DOMAIN-SUFFIX,swscan.apple.com
+DOMAIN-SUFFIX,swcatalog.apple.com
+DOMAIN-SUFFIX,appldnld.apple.com
+DOMAIN-SUFFIX,xp.apple.com
+DOMAIN-SUFFIX,gg.apple.com
+DOMAIN-SUFFIX,gnf-mdn.apple.com
+DOMAIN-SUFFIX,gnf-mr.apple.com
+DOMAIN-SUFFIX,ig.apple.com
+DOMAIN-SUFFIX,oscdn.apple.com
+DOMAIN-SUFFIX,osrecovery.apple.com
+DOMAIN-SUFFIX,skl.apple.com
+
+# 设备激活、时间同步、Captive Portal 检测与加密 DNS
+DOMAIN,albert.apple.com
+DOMAIN,gs.apple.com
+DOMAIN,captive.apple.com
+DOMAIN,time.apple.com
+DOMAIN,time-ios.apple.com
+DOMAIN,time-macos.apple.com
+DOMAIN,doh.dns.apple.com
+DOMAIN,configuration.apple.com
+
+# 证书状态校验（OCSP/CRL）、应用公证与企业签名验证
+DOMAIN,ocsp.apple.com
+DOMAIN,ocsp2.apple.com
+DOMAIN,crl.apple.com
+DOMAIN,valid.apple.com
+DOMAIN,certs.apple.com
+DOMAIN,ppq.apple.com
+DOMAIN-SUFFIX,notary.apple.com
+
+# 企业设备注册与 MDM 管理
+DOMAIN,deviceenrollment.apple.com
+DOMAIN,mdmenrollment.apple.com
+DOMAIN,iprofiles.apple.com
+DOMAIN,axm-adm-enroll.apple.com
+DOMAIN,axm-adm-mdm.apple.com
+DOMAIN,axm-adm-scep.apple.com
+DOMAIN,axm-app.apple.com
+
+# 跨业务共享静态资源 CDN 与解析域（Music 封面 / App Store 资源 / 通用分发）
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,apple-cdn.com
+DOMAIN-SUFFIX,apple-dns.net
+DOMAIN-SUFFIX,apple.com.akadns.net

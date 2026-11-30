@@ -1,0 +1,29 @@
+# ==============================================================================
+# 08_Apple_iCloud.list - iCloud 通用 / 国际云服务
+# ==============================================================================
+# 适用场景：iCloud Drive、照片同步、备忘录、钥匙串、查找（Find My）、iWork、云备份、iCloud 邮件
+# 匹配优先级：08（必须位于 05_Apple_AI_Relay.list 与 07_Apple_iCloud_CN.list 之后）
+# 出口建议：
+#   - 国区账号：平时直连更快，公司网限制 iCloud 时可绑定「公司网自动」SSID 策略组；
+#   - 外区账号：建议绑定稳定低延迟节点（如港/日/新/美），避免频繁切换节点。
+# 说明：
+#   mask*.icloud.com 已在 05_Apple_AI_Relay.list 优先剥离；
+#   云上贵州 icloud.com.cn / apzones.com 已在 07_Apple_iCloud_CN.list 单独拆出。
+# ==============================================================================
+
+# iCloud 核心域与内容分发
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,icloud-cdn.com
+DOMAIN-SUFFIX,icloud-sandbox.com
+DOMAIN-SUFFIX,icloud.apple.com
+
+# CloudKit / 实况照片 / iWork / 查找
+DOMAIN-SUFFIX,apple-cloudkit.com
+DOMAIN-SUFFIX,apple-livephotoskit.com
+DOMAIN-SUFFIX,iwork.apple.com
+DOMAIN-SUFFIX,findmy.apple.com
+
+# 历史与邮件关联域
+DOMAIN-SUFFIX,me.com
+DOMAIN-SUFFIX,mac.com

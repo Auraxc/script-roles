@@ -1,0 +1,47 @@
+# ==============================================================================
+# 02_Apple_Music.list - Apple Music / Classical / Radio / Cloud Music Library
+# ==============================================================================
+# 适用场景：Apple Music 曲库加载、播放鉴权、无损/空间音频流、MV、电台、资料库同步
+# 匹配优先级：02（必须位于 06_Apple_AppStore.list 与 12_Apple_Common.list 之前）
+# 出口建议：公司网络拦截流媒体或启用 HTTPS 审计时，绑定「公司网自动」或固定代理节点。
+# 联动提示：
+#   1. 专辑封面与部分静态资源走 mzstatic.com（位于 11_Apple_System_CDN.list）
+#   2. 公共商店配置袋 bag.itunes.apple.com / init.itunes.apple.com 位于 06_Apple_AppStore.list
+#   若公司网络对 Apple 整体拦截，建议 02 / 06 / 11 均接入「公司网自动」SSID 策略组。
+# ==============================================================================
+
+# Apple Music 主域、API 与古典音乐
+DOMAIN-SUFFIX,music.apple.com
+DOMAIN-SUFFIX,applemusic.com
+DOMAIN-SUFFIX,music.apple.com.akadns.net
+DOMAIN-SUFFIX,classical.apple.com
+
+# iCloud 音乐资料库（用户上传音源与媒体块）
+DOMAIN-SUFFIX,blobstore.apple.com
+
+# Shazam（Apple 旗下听歌识曲，与 Apple Music 深度联动）
+DOMAIN-SUFFIX,shazam.com
+
+# 从 itunes.apple.com 精准剥离的 Apple Music 音频流 / MV / 鉴权 / 电台端点
+DOMAIN,aod.itunes.apple.com
+DOMAIN,aod-ssl.itunes.apple.com
+DOMAIN,aod-ssl.itunes-apple.com.akadns.net
+DOMAIN,audio.itunes.apple.com
+DOMAIN,audio-ssl.itunes.apple.com
+DOMAIN,audio-ssl.itunes-apple.com.akadns.net
+DOMAIN,streamingaudio.itunes.apple.com
+DOMAIN,mvod.itunes.apple.com
+DOMAIN,mvod-ssl.itunes.apple.com
+DOMAIN,play.itunes.apple.com
+DOMAIN,radio.itunes.apple.com
+DOMAIN,radio-activity.itunes.apple.com
+DOMAIN,radio-services.itunes.apple.com
+DOMAIN,itsliveradio.apple.com
+DOMAIN,se-edge.itunes.apple.com
+DOMAIN,upp.itunes.apple.com
+DOMAIN,sf-api-token-service.itunes.apple.com
+DOMAIN,ld-4.itunes.apple.com
+DOMAIN,ld-5.itunes.apple.com
+DOMAIN,ld-6.itunes.apple.com
+DOMAIN,c.itunes.apple.com
+DOMAIN,sp.itunes.apple.com

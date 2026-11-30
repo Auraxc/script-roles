@@ -1,0 +1,23 @@
+# ==============================================================================
+# 04_Apple_TV.list - Apple TV App / Apple TV+ / Sports
+# ==============================================================================
+# 适用场景：Apple TV+ 剧集与电影流媒体、体育直播、频道与片单目录 API
+# 匹配优先级：04（必须位于 06_Apple_AppStore.list 与 12_Apple_Common.list 之前）
+# 出口建议：流媒体且随 Apple ID 地区解锁，建议独立绑定账号对应地区的代理策略组。
+# 备注：play.itunes.apple.com 已在 02_Apple_Music.list 优先匹配。
+# ==============================================================================
+
+# Apple TV 主域与 CDN
+DOMAIN-SUFFIX,tv.apple.com
+DOMAIN-SUFFIX,tv.apple.com.akadns.net
+
+# 从 itunes.apple.com 精准剥离的 Apple TV+ 目录与视频流端点
+DOMAIN,uts-api.itunes.apple.com
+DOMAIN,uts-api-edge.itunes.apple.com
+DOMAIN,play-edge.itunes.apple.com
+DOMAIN,np-edge.itunes.apple.com
+DOMAIN,tv-edge.itunes.apple.com
+DOMAIN,hls.itunes.apple.com
+DOMAIN,hls-amt.itunes.apple.com
+DOMAIN,hls-svod.itunes.apple.com
+DOMAIN,vod-ssl.itunes.apple.com

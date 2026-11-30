@@ -1,0 +1,31 @@
+# ==============================================================================
+# 09_Apple_Account_Pay.list - Apple ID 认证 / iMessage / FaceTime / Apple Pay
+# ==============================================================================
+# 适用场景：Apple Account 登录与双因素认证、iMessage、FaceTime、Apple Pay、Wallet 凭证校验
+# 匹配优先级：09（位于 11_Apple_System_CDN.list 与 12_Apple_Common.list 之前）
+# 出口建议：强风控与稳定性敏感模块，建议绑定固定稳定出口（直连或固定常用节点），
+#          切勿指向频繁自动切换节点的 url-test 策略组。
+# 参考来源：Apple Support 101555 (HT210060)
+# ==============================================================================
+
+# Apple Account / Apple ID 登录与认证
+DOMAIN-SUFFIX,appleid.apple.com
+DOMAIN-SUFFIX,appleid.com
+DOMAIN-SUFFIX,idmsa.apple.com
+DOMAIN-SUFFIX,gsa.apple.com
+DOMAIN-SUFFIX,auth.apple.com
+DOMAIN-SUFFIX,account.apple.com
+DOMAIN-SUFFIX,appleaccount.apple.com
+DOMAIN-SUFFIX,iforgot.apple.com
+DOMAIN-SUFFIX,privacy.apple.com
+
+# iMessage 与 FaceTime 通信注册
+DOMAIN-SUFFIX,ess.apple.com
+DOMAIN-SUFFIX,fe2.apple-dns.net
+DOMAIN-SUFFIX,facetime.apple.com
+DOMAIN-SUFFIX,ids.apple.com
+
+# Apple Pay / Wallet / 身份核验
+DOMAIN-SUFFIX,apple-pay.apple.com
+DOMAIN-SUFFIX,wallet.apple.com
+DOMAIN,smp-device-content.apple.com

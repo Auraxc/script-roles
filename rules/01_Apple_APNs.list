@@ -1,0 +1,28 @@
+# ==============================================================================
+# 01_Apple_APNs.list - Apple Push Notification service (APNs)
+# ==============================================================================
+# 适用场景：iOS/macOS 推送通知长连接、MDM 远程指令、App 消息唤醒
+# 匹配优先级：01（最前）
+# 出口建议：平时直连延迟最低；若公司网络封禁 TCP 5223 端口导致推送延迟或收不到，
+#          可绑定「公司网自动」SSID 策略组在公司自动走稳定代理。
+# 兼容说明：末尾 AND 逻辑规则需要 Loon 3.1.7+，仅在匹配纯 IP 连接 5223/2197 端口时生效。
+# 参考来源：Apple Support 101555 (HT210060)
+# ==============================================================================
+
+# APNs 核心域名（覆盖 courier / init / api / gateway / sandbox 等全部子域）
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN-SUFFIX,apns.apple.com
+DOMAIN-SUFFIX,push-apple.com.akadns.net
+DOMAIN-SUFFIX,courier-push-apple.com.akadns.net
+
+# APNs 专用 IPv4 / IPv6 网段（带 no-resolve，避免触发本地 DNS 查询）
+IP-CIDR,17.57.144.0/22,no-resolve
+IP-CIDR,17.188.128.0/18,no-resolve
+IP-CIDR,17.188.20.0/23,no-resolve
+IP-CIDR6,2620:149:a44::/48,no-resolve
+IP-CIDR6,2403:300:a42::/48,no-resolve
+IP-CIDR6,2a01:b740:a42::/48,no-resolve
+
+# Apple 全网段下的 APNs 专属端口（Loon 3.1.7+ 逻辑规则）
+AND,((IP-CIDR,17.0.0.0/8,no-resolve),(DEST-PORT,5223))
+AND,((IP-CIDR,17.0.0.0/8,no-resolve),(DEST-PORT,2197))

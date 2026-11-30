@@ -1,0 +1,36 @@
+# ==============================================================================
+# 05_Apple_AI_Relay.list - Apple Intelligence / Siri / PCC / Private Relay
+# ==============================================================================
+# 适用场景：Apple Intelligence、Private Cloud Compute (PCC)、Siri 语音与搜索、
+#          iCloud 专用代理（Private Relay）
+# 匹配优先级：05（与 03_Apple_News.list 严格分离；必须位于 08_iCloud 与 10_Maps 之前）
+# 出口建议：
+#   - 使用 Apple Intelligence：绑定支持地区（如美国）稳定代理节点组。
+#   - 若关闭了 iCloud 专用代理（避免与 Loon TUN 冲突），也可将下方 mask.* 单独拆出设为 REJECT。
+# 关联说明：
+#   gspe1-ssl.ls.apple.com 用于 Apple Intelligence 地区资格与 Siri 上下文位置判定，
+#   其余 *.ls.apple.com 定位服务归于 10_Apple_Maps_Weather.list。
+# ==============================================================================
+
+# Siri 与 Spotlight 搜索后端
+DOMAIN,guzzoni.apple.com
+DOMAIN-SUFFIX,siri.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+
+# Apple Intelligence 地区校验与上下文位置服务
+DOMAIN,gspe1-ssl.ls.apple.com
+
+# Apple Intelligence / Private Cloud Compute (PCC) 中继节点
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN-SUFFIX,cp4.cloudflare.com
+
+# iCloud 专用代理（Private Relay / Oblivious HTTP Mask）
+DOMAIN,mask.icloud.com
+DOMAIN,mask-h2.icloud.com
+DOMAIN,mask-api.icloud.com
+DOMAIN,mask-api.fe.apple-dns.net
+DOMAIN,mask.apple-dns.net
+DOMAIN,mask-t.apple-dns.net
+DOMAIN,apple-relay.mask.apple-dns.net

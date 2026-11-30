@@ -1,0 +1,25 @@
+# ==============================================================================
+# 10_Apple_Maps_Weather.list - Apple Maps / 定位服务 / Apple Weather
+# ==============================================================================
+# 适用场景：Apple 地图瓦片与导航、系统定位服务、Apple 天气（WeatherKit）
+# 匹配优先级：10（必须位于 05_Apple_AI_Relay.list 之后、12_Apple_Common.list 之前）
+# 出口建议：
+#   - 平时建议直连（国内地图使用高德数据 gs-loc-cn.apple.com）；
+#   - 公司网络封锁天气/地图或需查看海外地图数据时，可切换代理。
+# 说明：
+#   gspe1-ssl.ls.apple.com 已在 05_Apple_AI_Relay.list 优先匹配，其余 *.ls.apple.com 在此承接。
+# ==============================================================================
+
+# 地图与定位服务
+DOMAIN-SUFFIX,ls.apple.com
+DOMAIN-SUFFIX,maps.apple.com
+DOMAIN-SUFFIX,apple-mapkit.com
+DOMAIN,gs-loc.apple.com
+DOMAIN,gs-loc-cn.apple.com
+
+# Apple Weather / WeatherKit
+DOMAIN-SUFFIX,weather-data.apple.com
+DOMAIN-SUFFIX,weather-map.apple.com
+DOMAIN-SUFFIX,weather-edge.apple.com
+DOMAIN-SUFFIX,weather-analytics-events.apple.com
+DOMAIN-SUFFIX,weatherkit.apple.com

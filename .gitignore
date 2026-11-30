@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Generated local Loon rule exports (may contain customized policy names)
+dist/
+*.local.conf

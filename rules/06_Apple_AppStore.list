@@ -1,0 +1,32 @@
+# ==============================================================================
+# 06_Apple_AppStore.list - App Store / TestFlight / Podcasts / Books / Developer
+# ==============================================================================
+# 适用场景：App Store 应用下载与更新、内购、TestFlight 内测、播客、图书、开发者文档下载
+# 匹配优先级：06（必须位于 02_Apple_Music.list 与 04_Apple_TV.list 之后）
+# 出口建议：
+#   - 平时直连走国内 CDN 下载最快；
+#   - 公司网络封锁、外区下载卡顿或 TestFlight 无法加载时，可切「公司网自动」或代理节点。
+# 说明：
+#   由于 02_Apple_Music 与 04_Apple_TV 已在前面精准剥离了各自的 itunes.apple.com 子域，
+#   此处的 DOMAIN-SUFFIX,itunes.apple.com 承接其余商店/下载/购买/配置袋（bag/init/buy/iosapps）请求。
+# ==============================================================================
+
+# App Store 与 iTunes Store 商店核心
+DOMAIN-SUFFIX,apps.apple.com
+DOMAIN-SUFFIX,appstore.com
+DOMAIN-SUFFIX,itunes.apple.com
+DOMAIN-SUFFIX,itunes.com
+DOMAIN-SUFFIX,itunes-apple.com.akadns.net
+DOMAIN-SUFFIX,appattest.apple.com
+
+# 播客与图书
+DOMAIN-SUFFIX,podcasts.apple.com
+DOMAIN-SUFFIX,books.apple.com
+
+# TestFlight 与 Beta 测试计划
+DOMAIN-SUFFIX,testflight.apple.com
+DOMAIN-SUFFIX,beta.apple.com
+
+# Apple 开发者平台（文档、Xcode/SDK 下载）
+DOMAIN-SUFFIX,developer.apple.com
+DOMAIN-SUFFIX,devimages-cdn.apple.com
